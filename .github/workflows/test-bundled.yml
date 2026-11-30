@@ -244,7 +244,7 @@ jobs:
       # that is the merge commit, which the action can fetch through
       # refs/pull/<n>/merge.
       - name: Build the extension
-        uses: php/php-windows-builder/extension@29352c0ef9e8ce65264ea9e287881a6f7758a953 # 1.9.0
+        uses: php/php-windows-builder/extension@227d3cb94e4fd9e9ab9459020df2394ee9a00eb4 # 1.10.0
         with:
           extension-url: https://github.com/${{ github.repository }}
           extension-ref: ${{ github.sha }}
