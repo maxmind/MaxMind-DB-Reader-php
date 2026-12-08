@@ -29,7 +29,15 @@ env:
 jobs:
   bundled:
     runs-on: ${{ matrix.runner }}
-    container: shivammathur/node:latest-${{ matrix.arch }}
+    # Without --init, PID 1 in the job container is `tail -f /dev/null`, which
+    # does not reap orphaned processes. For a PHP version that the image does
+    # not include, setup-php installs packages with apt. If apt upgrades
+    # mysql-server-8.0, its postinst stops a temporary mysqld and waits for
+    # the process to go away. The exited mysqld stays as a zombie, so the
+    # postinst times out after 3 minutes and setup-php fails.
+    container:
+      image: shivammathur/node:latest-${{ matrix.arch }}
+      options: --init
     strategy:
       fail-fast: false
       matrix:
@@ -157,7 +165,10 @@ jobs:
 
   bundled-debug:
     runs-on: ubuntu-latest
-    container: shivammathur/node:latest-amd64
+    # See the comment on the bundled job for why this uses --init.
+    container:
+      image: shivammathur/node:latest-amd64
+      options: --init
 
     name: "Bundled build with debug flags"
     steps:
