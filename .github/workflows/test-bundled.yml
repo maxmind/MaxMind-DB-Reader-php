@@ -44,7 +44,7 @@ jobs:
     name: "PHP ${{ matrix.php-version }} bundled build on ${{ matrix.runner }}"
     steps:
       - name: Install PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php-version }}
           extensions: "mbstring, intl"
@@ -162,7 +162,7 @@ jobs:
     name: "Bundled build with debug flags"
     steps:
       - name: Install PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           extensions: "mbstring, intl"
@@ -218,7 +218,7 @@ jobs:
       # the downloaded php.exe, for the reason the gate step gives. These steps
       # run before the build, so a failed install does not lose the build.
       - name: Install PHP for Composer
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           tools: composer
